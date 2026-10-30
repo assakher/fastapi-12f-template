@@ -1,0 +1,21 @@
+{
+    "project_slug": "fastapi-service",
+    "project_description": "FastAPI cloud-native microservice",
+    "include_db": false,
+    "__prompts__": {
+        "_root": "FastAPI service template",
+        "project_slug": "Service name in kebab-case (lowercase letters, digits, dashes). Used for the Docker system user, pyproject name and structlog service-name.",
+        "project_description": "One-line description of the service (rendered into pyproject and README)",
+        "include_db": "Include the DB skeleton now (alembic.ini + sqlalchemy in requirements*.in)? Default no - the DB can be added later along the documented growth path."
+    },
+    "_exclude": [
+        "README.md",
+        "ARCHITECTURE.md",
+        "test_render.sh",
+        ".gitignore",
+        ".venv",
+        ".mypy_cache",
+        ".pytest_cache",
+        ".ruff_cache"
+    ]
+}

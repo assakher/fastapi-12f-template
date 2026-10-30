@@ -1,0 +1,86 @@
+[project]
+name = "{{ cookiecutter.project_slug }}"
+version = "0.1.0"
+description = "{{ cookiecutter.project_description }}"
+requires-python = ">=3.12"
+
+[tool.ruff]
+src = ["app/*"]
+line-length = 120
+indent-width = 4
+target-version = "py313"
+extend-exclude = ["migrations/*", "*_pb2*"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+detect-same-package = false
+required-imports = ["from __future__ import annotations"]
+known-first-party = [
+    "app",
+    "adapters",
+    "models",
+    "repos",
+    "services",
+    "ports",
+    "settings",
+    "di",
+    "log",
+    "errors",
+    "application",
+    "utils",
+    "_vendor",
+]
+
+[tool.ruff.lint]
+fixable = ["ALL"]
+unfixable = []
+extend-select = [
+    "I",
+    "TCH",
+    "N",
+    "RET",
+    "TRY",
+    "ERA",
+    "C90",
+    "DTZ",
+    "ASYNC",
+    "F",
+    "PLC2401",
+    "PLC2403",
+    "RUF001",
+]
+ignore = ["TRY003"]
+logger-objects = ["logger"]
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.mypy]
+mypy_path = "app"
+python_version = "3.13"
+plugins = ["pydantic.mypy"]
+strict = true
+warn_unreachable = true
+disallow_any_explicit = true
+enable_error_code = [
+    "ignore-without-code",
+    "possibly-undefined",
+    "redundant-expr",
+    "truthy-bool",
+]
+ignore_missing_imports = true
+
+[tool.pip-tools]
+generate_hashes = true
+resolver_name = "backtracking"
+
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+pythonpath="./app"

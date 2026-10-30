@@ -1,0 +1,12 @@
+fastapi
+inject
+prometheus-client
+pydantic
+pydantic-settings
+structlog
+uvicorn
+{%- if cookiecutter.include_db -%}
+sqlalchemy
+psycopg
+alembic
+{% endif %}
